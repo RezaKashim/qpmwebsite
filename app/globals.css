@@ -232,11 +232,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .tabs { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 46px; }
 .tab {
   padding: 0.7em 1.3em; border-radius: 999px; cursor: pointer;
-  background: transparent; border: 1.5px solid var(--muted); color: var(--cream);
+  background: transparent; border: 1.5px solid var(--muted); color: var(--primary);
   font-weight: 500; font-size: 0.95rem; font-family: var(--font); transition: 0.18s;
 }
-.tab:hover { border-color: var(--accent); }
+.tab:hover { border-color: var(--secondary); background: rgba(184, 209, 211, 0.22); }
 .tab.active { background: var(--accent); color: var(--primary); border-color: var(--accent); }
+/* When the tab strip sits on a dark section, switch to light text */
+.section--dark .tab, .section--secondary .tab { color: var(--cream); }
+.section--dark .tab:hover, .section--secondary .tab:hover { background: rgba(184, 209, 211, 0.18); }
+.section--dark .tab.active, .section--secondary .tab.active { color: var(--primary); }
 
 /* ============================================================
    LOCATIONS
